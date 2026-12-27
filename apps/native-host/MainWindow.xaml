@@ -9,7 +9,7 @@
         ShowInTaskbar="False"
         ResizeMode="NoResize"
         WindowStartupLocation="Manual"
-        Width="640" Height="560">
+        Width="180" Height="260">
     <Grid Background="Transparent">
         <wv2:WebView2 x:Name="WebView" DefaultBackgroundColor="Transparent" />
     </Grid>

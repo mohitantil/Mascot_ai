@@ -250,7 +250,7 @@ Unlike traditional chat assistants, Antigravity Desktop Companion operates state
   ```
 - **C# Native Host (`apps/native-host`)**:
   ```powershell
-  D:\SyncDevice\dotnet_sdk\dotnet.exe restore apps\native-host\DesktopCompanion.csproj
+  D:\softwares\SyncDevice\dotnet_sdk\dotnet.exe restore apps\native-host\DesktopCompanion.csproj
   ```
 
 ### Run All Services Simultaneously (Recommended)
@@ -277,7 +277,7 @@ From the repository root, execute the launch batch file to spin up all 3 tiers i
   cd apps\native-host
   .\run_host.ps1
   # Or run directly via dotnet:
-  D:\SyncDevice\dotnet_sdk\dotnet.exe run --project DesktopCompanion.csproj
+  D:\softwares\SyncDevice\dotnet_sdk\dotnet.exe run --project DesktopCompanion.csproj
   ```
 
 ### Run Tests & Verification Checks
@@ -293,7 +293,7 @@ From the repository root, execute the launch batch file to spin up all 3 tiers i
   ```
 - **C# Native Host Build Check**:
   ```powershell
-  D:\SyncDevice\dotnet_sdk\dotnet.exe build apps\native-host\DesktopCompanion.csproj
+  D:\softwares\SyncDevice\dotnet_sdk\dotnet.exe build apps\native-host\DesktopCompanion.csproj
   ```
 
 ### Build Production Bundle
@@ -305,7 +305,7 @@ From the repository root, execute the launch batch file to spin up all 3 tiers i
   ```
 - **C# Native Host Release Build**:
   ```powershell
-  D:\SyncDevice\dotnet_sdk\dotnet.exe build apps\native-host\DesktopCompanion.csproj -c Release
+  D:\softwares\SyncDevice\dotnet_sdk\dotnet.exe build apps\native-host\DesktopCompanion.csproj -c Release
   ```
 
 ---
@@ -323,6 +323,6 @@ Mandatory rules for future AI coding assistants and developers working on this r
 4. **Check Existing Implementations Before Adding New Ones**: Check `ScreenCapture.cs`, `useNativeBridge.ts`, and `engine.py` for existing utilities and fallbacks before writing new capture or streaming logic.
 5. **Do Not Upgrade Dependencies Without Approval**: Preserve `.NET 9`, `React 19`, `Three.js 0.171+`, and exact pinned versions in `uv.lock` and `package-lock.json` unless explicitly requested by the user.
 6. **Run Tests & Builds Before Completing Changes**: After any edit, verify that all three tiers build and check cleanly:
-   - Run `D:\SyncDevice\dotnet_sdk\dotnet.exe build apps\native-host\DesktopCompanion.csproj`
+   - Run `D:\softwares\SyncDevice\dotnet_sdk\dotnet.exe build apps\native-host\DesktopCompanion.csproj`
    - Run `npm run build` inside `apps\ui-frontend`
    - Run `python -m py_compile ...` inside `apps\ai-orchestrator`

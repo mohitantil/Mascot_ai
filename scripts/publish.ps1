@@ -1,4 +1,4 @@
-# scripts/publish.ps1
+﻿# scripts/publish.ps1
 # ─────────────────────────────────────────────────────────────────────────────
 # One-command release pipeline for mascot-ai
 #
@@ -34,7 +34,7 @@ $DotnetExe = "dotnet"   # default: relies on PATH (works if .NET SDK is installe
 $StandardPaths = @(
     "C:\Program Files\dotnet\dotnet.exe",        # standard Windows installer
     "C:\Program Files (x86)\dotnet\dotnet.exe",  # 32-bit install
-    "D:\SyncDevice\dotnet_sdk\dotnet.exe"         # custom / portable install
+    "D:\softwares\SyncDevice\dotnet_sdk\dotnet.exe" # custom / portable install
 )
 foreach ($p in $StandardPaths) {
     if (Test-Path $p) { $DotnetExe = $p; break }
@@ -71,6 +71,7 @@ Copy-Item "$Orchestrator\api\ws_endpoint.py"           "$orchDst\api\"
 Copy-Item "$Orchestrator\inference\engine.py"          "$orchDst\inference\"
 Copy-Item "$Orchestrator\inference\prompts.py"         "$orchDst\inference\"
 Copy-Item "$Orchestrator\inference\vision_parser.py"   "$orchDst\inference\"
+Copy-Item "$Orchestrator\inference\web_search.py"      "$orchDst\inference\"
 "" | Set-Content "$orchDst\__init__.py"
 "" | Set-Content "$orchDst\api\__init__.py"
 "" | Set-Content "$orchDst\inference\__init__.py"

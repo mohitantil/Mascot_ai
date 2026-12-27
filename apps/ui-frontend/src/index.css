@@ -1,28 +1,15 @@
 /* apps/ui-frontend/src/index.css */
 :root {
-  /* HSL Color Tokens — Curated Dark Glass Palette */
-  --bg-glass: rgba(13, 15, 24, 0.78);
-  --bg-glass-hover: rgba(22, 25, 40, 0.88);
+  --bg-glass: rgba(13, 15, 24, 0.82);
   --border-glass: rgba(255, 255, 255, 0.12);
   --border-glow: rgba(139, 92, 246, 0.5);
-
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
-  --text-accent: #c084fc;
-
   --color-primary: #8b5cf6;
   --color-primary-glow: rgba(139, 92, 246, 0.35);
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
-  --color-error: #ef4444;
-
-  /* Typography */
   --font-main: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-code: 'JetBrains Mono', monospace;
-
-  /* Transitions & Shadows */
-  --shadow-glass: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 24px var(--color-primary-glow);
-  --transition-smooth: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-glass: 0 12px 28px rgba(0, 0, 0, 0.48), 0 0 20px var(--color-primary-glow);
+  --transition-smooth: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 * {
@@ -39,7 +26,6 @@ html,
   overflow: hidden;
   font-family: var(--font-main);
   background: transparent;
-  /* Mandatory for C# WPF click-through overlay */
   color: var(--text-primary);
   user-select: none;
 }
@@ -51,123 +37,56 @@ html,
   pointer-events: none;
 }
 
-/* Connection Status Pill - Compact 30% micro pill design */
-.status-pill {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  pointer-events: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 6px;
-  border-radius: 9999px;
-  font-size: 0.55rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  background: rgba(18, 18, 26, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(6px);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  transition: var(--transition-smooth);
-  z-index: 100;
-  opacity: 0.75;
-  transform: scale(0.65);
-  transform-origin: top left;
-}
-
-.status-pill:hover {
-  opacity: 1;
-  transform: scale(0.85);
-}
-
-.status-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-}
-
-.status-connected .status-dot {
-  background: var(--color-success);
-  box-shadow: 0 0 6px var(--color-success);
-}
-
-.status-connecting .status-dot {
-  background: var(--color-warning);
-  animation: pulse 1.5s infinite;
-}
-
-.status-reconnecting .status-dot {
-  background: var(--color-warning);
-  animation: pulse 0.8s infinite;
-}
-
-.status-error .status-dot {
-  background: var(--color-error);
-  box-shadow: 0 0 6px var(--color-error);
-}
-
-/* 3D Pet Container */
+/* Tightly framed 3D model container; interaction is limited strictly to .pet-hit-zone */
 .pet-container {
-  position: absolute;
-  width: 160px;
-  height: 160px;
-  pointer-events: auto;
-  cursor: grab;
-  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.4));
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.pet-container:hover {
-  transform: scale(1.05) translateY(-4px);
-}
-
-.pet-container:active {
-  cursor: grabbing;
-}
-
-.pet-click-overlay {
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+}
+
+.pet-hit-zone {
+  position: absolute;
+  pointer-events: auto;
+  cursor: grab;
   z-index: 20;
-  cursor: pointer;
+  background: transparent;
+}
+
+.pet-hit-zone:active {
+  cursor: grabbing;
 }
 
 /* Chat Glass Panel */
 .chat-panel {
   position: absolute;
-  bottom: 24px;
-  right: 24px;
-  width: 320px;
-  max-height: 420px;
+  top: 8px;
+  left: 186px;
+  right: 8px;
+  max-height: calc(100vh - 16px);
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 16px;
+  gap: 10px;
+  padding: 14px;
+  overflow: hidden;
   pointer-events: auto;
   background: var(--bg-glass);
   border: 1px solid var(--border-glass);
-  border-radius: 20px;
+  border-radius: 16px;
   backdrop-filter: blur(20px) saturate(180%);
   box-shadow: var(--shadow-glass);
-  transition: var(--transition-smooth);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .chat-panel:focus-within {
   border-color: var(--border-glow);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6), 0 0 32px var(--color-primary-glow);
 }
 
-/* Chat Header Menu */
 .chat-header {
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 6px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   padding-bottom: 10px;
@@ -175,6 +94,7 @@ html,
 
 .share-screenshot-btn {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -186,27 +106,24 @@ html,
   color: #fff;
   font-size: 0.825rem;
   font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
   transition: var(--transition-smooth);
 }
 
 .share-screenshot-btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.5);
-}
-
-.share-screenshot-btn:active:not(:disabled) {
-  transform: translateY(0);
+  transform: translateY(-1px);
 }
 
 .share-screenshot-btn:disabled {
   background: #334155;
-  box-shadow: none;
   cursor: not-allowed;
 }
 
 .close-panel-btn {
+  flex-shrink: 0;
   width: 28px;
   height: 28px;
   display: flex;
@@ -228,29 +145,27 @@ html,
   color: #f87171;
 }
 
-/* Chat Bubble Output */
 .chat-bubble-viewport {
   flex: 1;
-  min-height: 0;
-  max-height: 340px;
+  min-height: 72px;
+  max-height: 360px;
   overflow-y: auto;
-  padding-right: 6px;
+  padding-right: 4px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  font-size: 0.9rem;
-  line-height: 1;
+  gap: 8px;
+  font-size: 0.875rem;
+  line-height: 1.45;
   color: var(--text-primary);
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
 }
 
 .ai-message {
-  padding: 12px 14px;
-  background: rgba(255, 255, 255, 0.04);
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.05);
   border-left: 3px solid var(--color-primary);
   border-radius: 8px 12px 12px 8px;
-  animation: slideIn 0.25s ease-out;
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -263,23 +178,22 @@ html,
   animation: blink 0.8s steps(2, start) infinite;
 }
 
-/* Input Bar */
 .input-bar-container {
   flex-shrink: 0;
   display: flex;
   gap: 8px;
-  position: relative;
 }
 
 .chat-input {
   flex: 1;
+  min-width: 0;
   background: rgba(0, 0, 0, 0.4);
   border: 1px solid var(--border-glass);
-  border-radius: 12px;
-  padding: 12px 14px;
+  border-radius: 10px;
+  padding: 10px 12px;
   color: #fff;
   font-family: inherit;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   outline: none;
   transition: var(--transition-smooth);
 }
@@ -290,7 +204,6 @@ html,
 
 .chat-input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-glow);
 }
 
 .chat-input:disabled {
@@ -299,61 +212,26 @@ html,
 }
 
 .send-button {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
   border: none;
-  border-radius: 12px;
-  padding: 0 16px;
+  border-radius: 10px;
+  padding: 0 14px;
   color: #fff;
-  font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
   transition: var(--transition-smooth);
-}
-
-.send-button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(139, 92, 246, 0.6);
-}
-
-.send-button:active:not(:disabled) {
-  transform: translateY(0);
 }
 
 .send-button:disabled {
   background: #334155;
-  box-shadow: none;
   cursor: not-allowed;
-}
-
-@keyframes pulse {
-
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.4;
-  }
 }
 
 @keyframes blink {
   to {
     visibility: hidden;
-  }
-}
-
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }

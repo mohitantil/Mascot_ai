@@ -1,5 +1,4 @@
 // apps/ui-frontend/src/types/ipc.d.ts
-// Strict typing for the WebView2 bridge — eliminates all @ts-ignore
 declare global {
   interface Window {
     chrome?: {
@@ -22,7 +21,6 @@ export type NativeMessage =
 
 export type ReactToNativeMessage =
   | { type: 'capture_and_ask'; prompt: string }
-  | { type: 'toggle_overlay' }
   | { type: 'start_session' }
   | { type: 'close_session' }
   | { type: 'reset_session' }
@@ -31,8 +29,7 @@ export type ReactToNativeMessage =
   | {
       type: 'update_regions';
       regions: {
-        statusRect?: [number, number, number, number];
-        petRect?: [number, number, number, number];
+        modelRects?: [number, number, number, number][];
         chatRect?: [number, number, number, number] | null;
         isDragging?: boolean;
       };

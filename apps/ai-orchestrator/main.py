@@ -1,8 +1,10 @@
 # main.py
 from fastapi import FastAPI, WebSocket
 from fastapi.middleware.cors import CORSMiddleware
-from api.ws_endpoint import websocket_endpoint
 import uvicorn
+
+from api.ws_endpoint import websocket_endpoint
+from inference.engine import get_provider_status
 
 app = FastAPI(title="Desktop Companion Orchestrator", version="2.0.0")
 
@@ -14,13 +16,20 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 @app.websocket("/ws")
 async def ws(websocket: WebSocket):
     await websocket_endpoint(websocket)
 
+
 @app.get("/health")
 async def health():
-    return {"status": "ok", "version": "2.0.0"}
+    return {
+        "status": "ok",
+        "version": "2.0.0",
+        "providers": get_provider_status(),
+    }
+
 
 if __name__ == "__main__":
     uvicorn.run(
